@@ -183,4 +183,26 @@ public class PusatPengelolaan {
         }
         return sb.toString();
     }
+
+    // --- Helper tambahan untuk DashboardController (GUI) ---
+    public ArrayList<TempatSampah> getDaftarUnit() {
+        return this.daftarUnit;
+    }
+
+    public ArrayList<Petugas> getDaftarPetugas() {
+        return new ArrayList<>(this.dataPetugas.values());
+    }
+
+    public boolean isPetugasTerdaftar(String idPetugas) {
+        return this.dataPetugas.containsKey(idPetugas);
+    }
+
+    public TempatSampah cariUnitByKode(String idCari) throws UnitTidakDitemukanException {
+        for (TempatSampah u : daftarUnit) {
+            if (u.getIdLokasi().equalsIgnoreCase(idCari)) {
+                return u;
+            }
+        }
+        throw new UnitTidakDitemukanException("Gagal: Unit dengan ID '" + idCari + "' tidak terdaftar.");
+    }
 }
